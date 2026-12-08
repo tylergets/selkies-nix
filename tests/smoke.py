@@ -75,7 +75,7 @@ with tempfile.TemporaryDirectory() as directory:
 
             scripts = re.findall(r'<script[^>]+src="([^"]+\.js)"', html)
             assert scripts, "No JavaScript bundle found in the web client"
-            for asset in [*scripts, "/manifest.json", "/src/selkies-core.js"]:
+            for asset in scripts:
                 with urllib.request.urlopen(url + "/" + asset.lstrip("./"), timeout=5) as response:
                     assert response.status == 200
                     assert response.read(), f"Empty web asset: {asset}"

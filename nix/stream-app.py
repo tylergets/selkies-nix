@@ -113,8 +113,10 @@ def run_session(args, command):
             number = read_ready(xvfb.stdout, xvfb, "Xvfb")
             env["DISPLAY"] = f":{number}"
             subprocess.run(["xauth", "add", env["DISPLAY"], ".", cookie], env=env, check=True)
-            bus = start(["dbus-daemon", "--session", "--nofork", "--print-address=1"],
-                        env, stdout=subprocess.PIPE, text=True)
+            bus = start([
+                "dbus-daemon", f"--config-file={os.environ['STREAM_APP_DBUS_CONFIG']}",
+                "--nofork", "--print-address=1",
+            ], env, stdout=subprocess.PIPE, text=True)
             env["DBUS_SESSION_BUS_ADDRESS"] = read_ready(bus.stdout, bus, "D-Bus")
             wm = start(["openbox", "--config-file", os.environ["STREAM_APP_OPENBOX_CONFIG"]], env)
             server = start([
